@@ -20,3 +20,12 @@ class BlogDisplay(BaseModel):
     class Config:
         from_attributes = True
     
+    
+# ===== AI Chat Schemas =====
+# Schema for chat request
+class ChatRequest(BaseModel):
+    question: str
+
+# Schema for chat response
+class ChatResponse(BaseModel):
+    response: str

@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from db.database import Base,engine
-from routers import blog
+from routers import blog,ai_chat
 
 app = FastAPI(
     title="Blog management System"
@@ -9,6 +9,7 @@ app = FastAPI(
 Base.metadata.create_all(bind=engine)
 
 app.include_router(blog.router)
+app.include_router(ai_chat.router)
 
 
 @app.get("/")
